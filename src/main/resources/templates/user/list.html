@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <title>User Management — DocTime</title>
+  <link rel="stylesheet" th:href="@{/style.css}"/>
+  <style>
+    body {
+      background:
+        linear-gradient(180deg, rgba(6, 10, 18, 0.72) 0%, rgba(6, 10, 18, 0.82) 100%),
+        url('https://images.unsplash.com/photo-1758092922270-05163495a197?q=80&w=1400&auto=format&fit=crop') center/cover fixed no-repeat !important;
+      min-height: 100vh;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+    }
+    .badge-role {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .role-admin { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .role-doctor { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .role-patient { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .role-staff { background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .status-active { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
+    .status-pending { background: rgba(234, 179, 8, 0.15); color: #eab308; }
+    .status-disabled { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px 20px;
+      backdrop-filter: blur(12px);
+    }
+    .stat-card .val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-top: 4px;
+    }
+    .stat-card .lbl {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <a class="logo" href="/home/admin">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:24px; height:24px; color:#ef4444; flex-shrink:0;">
+      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+    </svg>
+    <span>DocTime <span style="font-size:11px; color:#94a3b8; font-weight:500; margin-left:4px;">Admin Portal</span></span>
+  </a>
+  <nav>
+    <a href="/home/admin" class="home-link"><span>🏠</span> Home</a>
+    <a href="/patients"><span>👥</span> Patients</a>
+    <a href="/doctors"><span>🩺</span> Doctors</a>
+    <a href="/appointments"><span>📅</span> Appointments</a>
+    <a href="/scheduling"><span>⏱️</span> Scheduling</a>
+    <a href="/users" class="active"><span>🔐</span> Users</a>
+    <a href="/admin"><span>⚙️</span> Admin</a>
+    <a href="/admin/requests"><span>🔔</span> Requests</a>
+    <a href="/logout" class="logout-btn"><span>🚪</span> Logout</a>
+  </nav>
+</div>
+
+<div class="main-content" style="max-width: 1200px; margin: 0 auto; padding: 90px 24px 48px;">
+
+  <div class="page-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+    <div>
+      <h1 style="color:#ffffff !important; font-size: 26px; font-weight: 800; margin:0;">User Account Management</h1>
+      <p style="color:#94a3b8; font-size:14px; margin-top:5px;">
+        Central User Registry &amp; Authentication Credentials
+      </p>
+    </div>
+    <a href="/users/add" class="btn btn-primary" style="background:#0284c7; color:#fff; padding:11px 20px; border-radius:10px; text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+      + Add New User
+    </a>
+  </div>
+
+  <!-- Metric Badges Strip -->
+  <div class="stat-strip">
+    <div class="stat-card">
+      <div class="lbl">Total Users</div>
+      <div class="val" th:text="${users.size()}">5</div>
+    </div>
+    <div class="stat-card">
+      <div class="lbl">Active Users</div>
+      <div class="val" style="color:#22c55e;" th:text="${activeCount}">4</div>
+    </div>
+    <div class="stat-card">
+      <div class="lbl">Patients</div>
+      <div class="val" style="color:#4ade80;" th:text="${patientCount}">2</div>
+    </div>
+    <div class="stat-card">
+      <div class="lbl">Doctors</div>
+      <div class="val" style="color:#38bdf8;" th:text="${doctorCount}">2</div>
+    </div>
+    <div class="stat-card">
+      <div class="lbl">Administrators</div>
+      <div class="val" style="color:#f87171;" th:text="${adminCount}">1</div>
+    </div>
+  </div>
+
+  <!-- Filter & Search Bar -->
+  <form method="get" action="/users" style="display:flex; gap:12px; margin-bottom:22px; align-items:center; flex-wrap:wrap;">
+    <input type="text" name="search" th:value="${searchQuery}"
+           placeholder="🔍 Search name, username, email, phone..."
+           style="padding:10px 16px; border:1.5px solid #334155; background:#0b111c; color:#f8fafc;
+                  border-radius:8px; font-size:14px; outline:none; width:340px;"/>
+    
+    <select name="role" onchange="this.form.submit()"
+            style="padding:10px 16px; border:1.5px solid #334155; background:#0b111c; color:#f8fafc;
+                   border-radius:8px; font-size:14px; outline:none;">
+      <option value="" th:selected="${selectedRole == null || selectedRole == ''}">All Roles</option>
+      <option value="PATIENT" th:selected="${selectedRole == 'PATIENT'}">👤 Patients</option>
+      <option value="DOCTOR" th:selected="${selectedRole == 'DOCTOR'}">🩺 Doctors</option>
+      <option value="ADMIN" th:selected="${selectedRole == 'ADMIN'}">⚙️ Administrators</option>
+      <option value="STAFF" th:selected="${selectedRole == 'STAFF'}">🏢 Staff</option>
+    </select>
+
+    <button type="submit" style="background:#334155; color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:600; cursor:pointer;">
+      Filter
+    </button>
+    <a th:if="${searchQuery != null || selectedRole != null}" href="/users" style="color:#94a3b8; font-size:13px; text-decoration:none;">Clear Filters</a>
+  </form>
+
+  <!-- Users Table Card -->
+  <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; overflow: hidden; backdrop-filter: blur(16px);">
+    <table style="width:100%; border-collapse:collapse; text-align:left; font-size:13.5px;">
+      <thead>
+        <tr style="background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.08); color: #94a3b8;">
+          <th style="padding:14px 18px;">User ID</th>
+          <th style="padding:14px 18px;">Full Name</th>
+          <th style="padding:14px 18px;">Username</th>
+          <th style="padding:14px 18px;">Email Address</th>
+          <th style="padding:14px 18px;">Phone</th>
+          <th style="padding:14px 18px;">Role</th>
+          <th style="padding:14px 18px;">Status</th>
+          <th style="padding:14px 18px; text-align:right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="u : ${users}" style="border-bottom: 1px solid rgba(255,255,255,0.05); transition: background 0.15s ease;">
+          <td style="padding:14px 18px; font-family: monospace; color:#38bdf8; font-weight:600;" th:text="${u.id}">U001</td>
+          <td style="padding:14px 18px; font-weight:600; color:#ffffff;" th:text="${u.name}">John Doe</td>
+          <td style="padding:14px 18px; color:#cbd5e1;" th:text="${u.username}">johndoe</td>
+          <td style="padding:14px 18px; color:#94a3b8;" th:text="${u.email}">john@example.com</td>
+          <td style="padding:14px 18px; color:#cbd5e1;" th:text="${u.phone}">0771234567</td>
+          <td style="padding:14px 18px;">
+            <span th:class="'badge-role ' + (${u.role == 'ADMIN' ? 'role-admin' : (u.role == 'DOCTOR' ? 'role-doctor' : (u.role == 'PATIENT' ? 'role-patient' : 'role-staff'))})"
+                  th:text="${u.role}">PATIENT</span>
+          </td>
+          <td style="padding:14px 18px;">
+            <span th:class="'status-pill ' + (${u.status == 'Active' ? 'status-active' : (u.status == 'Pending' ? 'status-pending' : 'status-disabled')})">
+              <span th:text="${u.status == 'Active' ? '●' : '○'}">●</span>
+              <span th:text="${u.status}">Active</span>
+            </span>
+          </td>
+          <td style="padding:14px 18px; text-align:right;">
+            <a th:href="@{'/users/toggle-status/' + ${u.id}}"
+               th:title="${u.status == 'Active' ? 'Disable Account' : 'Activate Account'}"
+               style="color:#eab308; text-decoration:none; margin-right:12px; font-size:13px; font-weight:600;">
+              <span th:text="${u.status == 'Active' ? 'Pause' : 'Activate'}">Toggle</span>
+            </a>
+            <a th:href="@{'/users/edit/' + ${u.id}}"
+               style="color:#38bdf8; text-decoration:none; margin-right:12px; font-size:13px; font-weight:600;">
+              Edit
+            </a>
+            <a th:href="@{'/users/delete/' + ${u.id}}"
+               onclick="return confirm('Are you sure you want to delete this user account?');"
+               style="color:#f87171; text-decoration:none; font-size:13px; font-weight:600;">
+              Delete
+            </a>
+          </td>
+        </tr>
+        <tr th:if="${users.empty}">
+          <td colspan="8" style="padding:36px; text-align:center; color:#94a3b8;">
+            No users found matching your search criteria.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+DOC001,Taylor Reed,0700000002,Cardiology,Monday - Wednesday,demo-doctor-only,Approved
+DOC002,Jordan Blake,0700000003,Neurology,Tuesday - Thursday,demo-doctor-only,Approved
+DOC003,Casey Morgan,0700000004,Pediatrics,Monday - Friday,demo-doctor-only,Approved

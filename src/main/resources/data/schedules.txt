@@ -1,0 +1,3 @@
+SCH001,Dr. Taylor Reed,Monday,09:00 AM,12:00 PM,Room 101,Active,20
+SCH002,Dr. Jordan Blake,Tuesday,10:00 AM,01:00 PM,Room 205,Active,30
+SCH003,Dr. Casey Morgan,Thursday,08:30 AM,11:30 AM,Room 302,Active,15

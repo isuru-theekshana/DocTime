@@ -1,0 +1,5 @@
+U001,Demo Administrator,0700000001,demo-admin,demo-admin@example.invalid,demo-admin-only,ADMIN,Active
+U002,Taylor Reed,0700000002,dr.taylor,taylor@example.invalid,demo-doctor-only,DOCTOR,Active
+U003,Jordan Blake,0700000003,dr.jordan,jordan@example.invalid,demo-doctor-only,DOCTOR,Active
+U004,Alex Morgan,0700000011,alex.morgan,alex@example.invalid,demo-patient-only,PATIENT,Active
+U005,Jamie Lee,0700000012,jamie.lee,jamie@example.invalid,demo-patient-only,PATIENT,Active
