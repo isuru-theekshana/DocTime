@@ -68,8 +68,8 @@ src/main/resources/
 ### Steps
 
 ```bash
-git clone https://github.com/isuru-theekshana/Medical-Appointment-System.git
-cd Medical-Appointment-System
+git clone https://github.com/isuru-theekshana/DocTime.git
+cd DocTime
 ```
 
 On Windows:
