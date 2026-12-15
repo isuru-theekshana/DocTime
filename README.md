@@ -102,7 +102,7 @@ This is an educational prototype, not a production-ready medical system. In part
 
 This portfolio edition is based on the collaborative SLIIT Y1S2 Group G31 project. The original group repository is available at:
 
-[SLIIT-2026-Y1S2-G31-Medical-Appointment-Scheduling-System](https://github.com/IT26101111/SLIIT-2026-Y1S2-G31-Medical-Appointment-Scheduling-System)
+[SLIIT-2026-Y1S2-G31-Medical-Appointment-Scheduling-System](https://github.com/isuru-theekshana/DocTime.git)
 
 The group project and its contributors are acknowledged. My individual contribution is described above; the remaining modules were developed collaboratively by the group.
 
