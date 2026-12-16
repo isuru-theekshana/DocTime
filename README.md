@@ -18,6 +18,21 @@ My primary contribution in the group project was the appointment and scheduling 
 
 The wider application also contains collaboratively developed patient, doctor, user, and admin modules. See the source comments and original group repository for project context and attribution.
 
+## Application Screenshots
+
+### Login Page
+![Login Page](Screenshots/login.png)
+
+### Dashboard
+![Dashboard](Screenshots/dashboard.png)
+
+### Appointment List
+![Appointment List](Screenshots/appointments.png)
+
+### Add Appointment
+![Add Appointment](Screenshots/add-appointment.png)
+
+
 ## Features
 
 - Patient registration and profile management.
